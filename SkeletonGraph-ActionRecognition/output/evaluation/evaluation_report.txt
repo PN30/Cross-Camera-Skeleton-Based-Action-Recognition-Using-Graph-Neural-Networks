@@ -1,0 +1,152 @@
+================================================================================
+  2s-AGCN SKELETON ACTION RECOGNITION - EVALUATION REPORT
+================================================================================
+
+OVERALL METRICS
+--------------------------------------------------------------------------------
+Overall Accuracy:      97.73%
+Top-5 Accuracy:        99.38%
+Weighted Precision:    0.9781
+Weighted Recall:       0.9773
+Weighted F1-Score:     0.9775
+Macro Precision:       0.9781
+Macro Recall:          0.9773
+Macro F1-Score:        0.9775
+Cohen's Kappa:         0.9769
+Matthews MCC:          0.9769
+
+PER-CLASS METRICS
+--------------------------------------------------------------------------------
+Class  Action                         Precision   Recall      F1-Score    Support 
+---------------------------------------------------------------------------------------
+    25 reach into pocket                   0.9950      1.0000      0.9975      200
+    42 put on a backpack                   1.0000      0.9950      0.9975      199
+    21 take off a hat                      0.9949      1.0000      0.9974      194
+    26 hopping                             0.9947      1.0000      0.9973      188
+    20 put on a hat                        1.0000      0.9890      0.9944      181
+     8 sit down                            1.0000      0.9862      0.9930      217
+    14 wear jacket                         0.9904      0.9952      0.9928      207
+    13 tear up paper                       0.9888      0.9944      0.9916      178
+    23 hand waving                         0.9821      1.0000      0.9910      165
+    46 play a game                         0.9900      0.9900      0.9900      201
+    27 jump up                             0.9850      0.9949      0.9899      198
+    38 salute                              0.9948      0.9845      0.9896      194
+    39 put palms together                  1.0000      0.9795      0.9896      195
+    41 close a book                        1.0000      0.9795      0.9896      195
+    57 punch                               0.9896      0.9896      0.9896      193
+    34 rub two hands together              0.9793      1.0000      0.9895      189
+    37 wipe face                           0.9894      0.9894      0.9894      188
+    50 falling                             1.0000      0.9789      0.9894      190
+    54 pulling                             0.9892      0.9892      0.9892      186
+     7 throw                               0.9890      0.9890      0.9890      182
+     5 drop                                0.9890      0.9890      0.9890      181
+     6 pickup                              0.9943      0.9831      0.9887      178
+    47 cross hands in front                0.9943      0.9831      0.9887      178
+    32 taking a selfie                     0.9851      0.9900      0.9875      200
+    48 sneeze/cough                        0.9899      0.9801      0.9850      201
+    56 fan self                            0.9896      0.9794      0.9845      194
+    24 kicking something                   0.9946      0.9735      0.9840      189
+    51 touch pocket                        0.9945      0.9733      0.9838      187
+    55 dabbing                             0.9637      1.0000      0.9815      186
+    17 take off a shoe                     0.9712      0.9902      0.9806      204
+    12 writing                             0.9832      0.9778      0.9805      180
+    18 wear on glasses                     0.9828      0.9771      0.9799      175
+     0 drink water                         0.9765      0.9822      0.9794      169
+    49 staggering                          0.9742      0.9844      0.9793      192
+    58 kick                                0.9634      0.9946      0.9787      185
+    40 open a book                         0.9672      0.9888      0.9779      179
+    59 cracking knuckles                   0.9947      0.9592      0.9766      196
+    16 wear a shoe                         0.9788      0.9737      0.9763      190
+    44 throw from bottom up                0.9681      0.9838      0.9759      185
+    22 cheer up                            0.9945      0.9577      0.9757      189
+    43 take off a backpack                 0.9692      0.9821      0.9756      224
+    35 nod head                            0.9762      0.9716      0.9739      211
+    31 pointing                            0.9524      0.9945      0.9730      181
+    36 shake head                          0.9885      0.9556      0.9718      180
+    45 play with a yo-yo                   0.9684      0.9735      0.9710      189
+    52 playing with phone                  0.9849      0.9561      0.9703      205
+     4 brush hair                          0.9676      0.9728      0.9702      184
+     3 brush teeth                         1.0000      0.9368      0.9674      190
+    15 take off jacket                     0.9659      0.9659      0.9659      176
+    29 playing with phone                  0.9709      0.9598      0.9653      174
+    30 typing                              0.9892      0.9388      0.9634      196
+    33 check time                          0.9529      0.9733      0.9630      187
+    19 take off glasses                    0.9945      0.9330      0.9628      194
+     9 stand up                            0.9670      0.9462      0.9565      186
+     1 eat meal                            0.9722      0.9409      0.9563      186
+    28 make a phone call                   0.9455      0.9630      0.9541      162
+     2 eat snack                           0.9279      0.9797      0.9531      197
+    10 clapping                            0.9622      0.9418      0.9519      189
+    53 pushing                             0.9296      0.9737      0.9512      190
+    11 reading                             0.7965      0.9340      0.8598      197
+
+================================================================================
+SCIKIT-LEARN CLASSIFICATION REPORT
+================================================================================
+
+                        precision    recall  f1-score   support
+
+           drink water       0.98      0.98      0.98       169
+              eat meal       0.97      0.94      0.96       186
+             eat snack       0.93      0.98      0.95       197
+           brush teeth       1.00      0.94      0.97       190
+            brush hair       0.97      0.97      0.97       184
+                  drop       0.99      0.99      0.99       181
+                pickup       0.99      0.98      0.99       178
+                 throw       0.99      0.99      0.99       182
+              sit down       1.00      0.99      0.99       217
+              stand up       0.97      0.95      0.96       186
+              clapping       0.96      0.94      0.95       189
+               reading       0.80      0.93      0.86       197
+               writing       0.98      0.98      0.98       180
+         tear up paper       0.99      0.99      0.99       178
+           wear jacket       0.99      1.00      0.99       207
+       take off jacket       0.97      0.97      0.97       176
+           wear a shoe       0.98      0.97      0.98       190
+       take off a shoe       0.97      0.99      0.98       204
+       wear on glasses       0.98      0.98      0.98       175
+      take off glasses       0.99      0.93      0.96       194
+          put on a hat       1.00      0.99      0.99       181
+        take off a hat       0.99      1.00      1.00       194
+              cheer up       0.99      0.96      0.98       189
+           hand waving       0.98      1.00      0.99       165
+     kicking something       0.99      0.97      0.98       189
+     reach into pocket       1.00      1.00      1.00       200
+               hopping       0.99      1.00      1.00       188
+               jump up       0.98      0.99      0.99       198
+     make a phone call       0.95      0.96      0.95       162
+    playing with phone       0.97      0.96      0.97       174
+                typing       0.99      0.94      0.96       196
+              pointing       0.95      0.99      0.97       181
+       taking a selfie       0.99      0.99      0.99       200
+            check time       0.95      0.97      0.96       187
+rub two hands together       0.98      1.00      0.99       189
+              nod head       0.98      0.97      0.97       211
+            shake head       0.99      0.96      0.97       180
+             wipe face       0.99      0.99      0.99       188
+                salute       0.99      0.98      0.99       194
+    put palms together       1.00      0.98      0.99       195
+           open a book       0.97      0.99      0.98       179
+          close a book       1.00      0.98      0.99       195
+     put on a backpack       1.00      0.99      1.00       199
+   take off a backpack       0.97      0.98      0.98       224
+  throw from bottom up       0.97      0.98      0.98       185
+     play with a yo-yo       0.97      0.97      0.97       189
+           play a game       0.99      0.99      0.99       201
+  cross hands in front       0.99      0.98      0.99       178
+          sneeze/cough       0.99      0.98      0.98       201
+            staggering       0.97      0.98      0.98       192
+               falling       1.00      0.98      0.99       190
+          touch pocket       0.99      0.97      0.98       187
+    playing with phone       0.98      0.96      0.97       205
+               pushing       0.93      0.97      0.95       190
+               pulling       0.99      0.99      0.99       186
+               dabbing       0.96      1.00      0.98       186
+              fan self       0.99      0.98      0.98       194
+                 punch       0.99      0.99      0.99       193
+                  kick       0.96      0.99      0.98       185
+     cracking knuckles       0.99      0.96      0.98       196
+
+              accuracy                           0.98     11376
+             macro avg       0.98      0.98      0.98     11376
+          weighted avg       0.98      0.98      0.98     11376

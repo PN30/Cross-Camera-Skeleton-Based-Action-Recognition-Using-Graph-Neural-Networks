@@ -1,0 +1,33 @@
+============================================================
+Cross-Camera Action Recognition - Evaluation Report
+============================================================
+
+Model: ./output/models/best_model.pth
+Dataset: ../SkeletonGraph-ActionRecognition/data/ntu
+Classes: 10
+Frames: 64
+
+Cross-Subject Metrics:
+  acc: 0.8836
+  wf1: 0.8828
+  mf1: 0.8828
+  kappa: 0.8707
+  mcc: 0.8710
+
+Per-Class Report (Cross-Subject):
+              precision    recall  f1-score   support
+
+ drink water       0.87      0.92      0.89       390
+      pickup       0.97      0.97      0.97       390
+    sit down       0.97      0.96      0.97       390
+    stand up       0.88      0.71      0.79       390
+    clapping       0.79      0.91      0.85       390
+ hand waving       0.83      0.83      0.83       390
+     kicking       0.87      0.95      0.91       390
+     jump up       0.89      0.86      0.88       390
+    pointing       0.95      0.92      0.94       390
+     falling       0.83      0.80      0.81       390
+
+    accuracy                           0.88      3900
+   macro avg       0.89      0.88      0.88      3900
+weighted avg       0.89      0.88      0.88      3900

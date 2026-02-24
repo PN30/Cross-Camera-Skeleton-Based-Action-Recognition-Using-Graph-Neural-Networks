@@ -1,0 +1,67 @@
+# ============================================
+# SkeletonGraph-ActionRecognition .gitignore
+# ============================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+.env/
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# -----------------------------------------------
+# DATA — NTU RGB+D dataset is NOT ours to distribute
+# ~19 GB total, must be downloaded separately
+# -----------------------------------------------
+data/
+
+# -----------------------------------------------
+# OUTPUT
+# -----------------------------------------------
+
+# Model checkpoints (large binaries, retrainable)
+output/models/**/*.pth
+output/models/**/*.pt
+
+# Stale/debug artifacts at output root
+output/*.png
+output/*.gif
+
+# Keep directory structure via .gitkeep
+!output/.gitkeep
+!output/models/.gitkeep
+!output/models/agcn/.gitkeep
+!output/models/stgcn/.gitkeep
+
+# NOTE: we DO track these for GitHub showcase:
+#   output/evaluation/  — evaluation report, confusion matrices, metrics plots
+#   output/animations/  — skeleton action GIFs
+
+# Logs
+*.log
+*.tmp
+*~

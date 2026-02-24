@@ -1,0 +1,97 @@
+# ============================================================================
+# Cross-Camera Skeleton Action Recognition — Default Configuration
+# ============================================================================
+
+# --- Paths ---
+paths:
+  ntu_data_dir: "../SkeletonGraph-ActionRecognition/data/ntu"   # reference, not copy
+  pretrained_60cls: "../SkeletonGraph-ActionRecognition/output/models/agcn/best_model.pth"
+  output_dir: "./output"
+  model_save_dir: "./output/models"
+  log_dir: "./output/logs"
+
+# --- 10-Class Subset ---
+# Selected for visual distinctiveness + real-world deployment relevance
+action_subset:
+  0:  "drink water"
+  6:  "pickup"
+  8:  "sit down"
+  9:  "stand up"
+  10: "clapping"
+  23: "hand waving"
+  24: "kicking something"
+  27: "jump up"
+  31: "pointing"
+  50: "falling"
+
+# --- Skeleton ---
+skeleton:
+  num_joints: 25              # NTU RGB+D Kinect v2
+  num_channels: 3             # X, Y, Z
+  graph_partitions: 3         # identity + centripetal + centrifugal
+
+# --- Data ---
+data:
+  num_frames: 64              # temporal window length
+  memmap_shape: [56880, 300, 25, 3]
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+# --- Cross-Camera Normalization ---
+normalization:
+  root_joint: 0               # base_spine (hip center)
+  torso_joints: [0, 20]       # base_spine → spine_shoulder (scale reference)
+  shoulder_joints: [4, 8]     # l_shoulder, r_shoulder (rotation reference)
+  enable_rotation_align: true
+  enable_scale_norm: true
+  augmentation:
+    random_rotation_range: 15 # degrees, during training
+
+# --- Model ---
+model:
+  architecture: "2s-agcn"
+  num_classes: 10
+  in_channels: 3
+  base_channels: 64
+
+# --- Training ---
+training:
+  epochs: 60
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0005          # increased for stronger regularization
+  lr_scheduler: "cosine"
+  warmup_epochs: 5
+  label_smoothing: 0.1
+  num_workers: 0                # Windows compatibility
+  mixed_precision: true
+  early_stopping_patience: 15
+  freeze_backbone_epochs: 10    # freeze pretrained layers initially
+  normalize_mode: "root"        # 'root' = root-centering only (matches pretrained)
+                                # 'full' = full cross-camera pipeline
+                                # 'none' = raw coordinates
+
+# --- Inference ---
+inference:
+  sliding_window: 64          # frames
+  stride: 16                  # predict every 16 frames
+  ema_alpha: 0.3              # exponential moving average decay
+  confidence_threshold: 0.4   # suppress low-confidence predictions
+  max_no_detection_frames: 30 # fallback if no person detected
+
+# --- Pose Estimation ---
+pose_estimation:
+  backend: "mediapipe"        # "mediapipe" or "yolov8"
+  model_complexity: 1         # MediaPipe: 0=lite, 1=full, 2=heavy
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+  static_image_mode: false
+
+# --- Evaluation ---
+evaluation:
+  cross_view: true
+  cross_subject: true
+  temporal_stability: true
+  compute_confusion_matrix: true
+  compute_per_class_metrics: true

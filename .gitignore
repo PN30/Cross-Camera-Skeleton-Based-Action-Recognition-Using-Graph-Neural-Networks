@@ -1,0 +1,74 @@
+# ===========================================
+# Root .gitignore — Skeleton Action Recognition
+# ===========================================
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+
+# ---- Virtual environments ----
+venv/
+env/
+.env/
+.Python
+
+# ---- IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+*.ipynb
+
+# ---- Logs & temp ----
+*.log
+*.tmp
+*.bak
+*~
+
+# ===========================================================
+# SkeletonGraph-ActionRecognition — base project
+# ===========================================================
+
+# DATA — NTU RGB+D dataset is NOT ours to distribute (~19 GB)
+SkeletonGraph-ActionRecognition/data/
+
+# Model checkpoints (large, retrainable)
+SkeletonGraph-ActionRecognition/output/models/**/*.pth
+SkeletonGraph-ActionRecognition/output/models/**/*.pt
+
+# Debug/stale artifacts at output root
+SkeletonGraph-ActionRecognition/output/*.png
+SkeletonGraph-ActionRecognition/output/*.gif
+
+# KEEP: evaluation/ and animations/ — showcase outputs for GitHub
+
+# ===========================================================
+# Cross-CamActionRecognition+VideoPE — cross-camera project
+# ===========================================================
+
+# MediaPipe model binary (downloadable, ~9 MB)
+Cross-CamActionRecognition+VideoPE/models/*.task
+
+# Model checkpoints (large, retrainable)
+Cross-CamActionRecognition+VideoPE/output/models/*.pth
+Cross-CamActionRecognition+VideoPE/output/models/*.pt
+Cross-CamActionRecognition+VideoPE/output/models/*.npy
+
+# Training logs
+Cross-CamActionRecognition+VideoPE/output/logs/
+
+# KEEP: evaluation/ and samples/ — showcase outputs for GitHub

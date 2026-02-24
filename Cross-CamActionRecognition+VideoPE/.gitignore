@@ -1,0 +1,69 @@
+# ============================================
+# Cross-CamActionRecognition+VideoPE .gitignore
+# ============================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Data – references sibling project, never duplicate here
+data/
+
+# -----------------------------------------------
+# MODELS — large downloaded/trained binaries
+# -----------------------------------------------
+
+# MediaPipe model files (downloadable, ~9 MB)
+models/*.task
+
+# -----------------------------------------------
+# OUTPUT
+# -----------------------------------------------
+
+# Model checkpoints (large binaries, retrainable)
+output/models/*.pth
+output/models/*.pt
+output/models/*.npy
+
+# Training logs
+output/logs/
+
+# Keep directory structure via .gitkeep
+!output/models/.gitkeep
+!output/logs/.gitkeep
+
+# NOTE: we DO track these for GitHub showcase:
+#   output/evaluation/  — confusion matrices, per-class plots, report
+#   output/samples/     — cross-camera skeleton GIFs and comparison images
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Logs & misc
+*.log
+*.bak

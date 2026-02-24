@@ -1,0 +1,16 @@
+Cross-Camera Action Recognition -- Sample Results
+=================================================================
+
+Model: ./output/models/best_model.pth
+Overall accuracy: 30/30 = 100.0%
+
+  drink water           C1: drink water  96.4%  C2: drink water  99.0%  C3: drink water  96.6%
+  pickup                C1: pickup       97.8%  C2: pickup       98.7%  C3: pickup       98.8%
+  sit down              C1: sit down     98.4%  C2: sit down     94.8%  C3: sit down     89.9%
+  stand up              C1: stand up     98.2%  C2: stand up     98.6%  C3: stand up     96.6%
+  clapping              C1: clapping     95.5%  C2: clapping     95.6%  C3: clapping     97.3%
+  hand waving           C1: hand waving  96.4%  C2: hand waving  97.2%  C3: hand waving  87.4%
+  kicking               C1: kicking      98.5%  C2: kicking      94.2%  C3: kicking      93.2%
+  jump up               C1: jump up      94.5%  C2: jump up      97.3%  C3: jump up      93.5%
+  pointing              C1: pointing     97.0%  C2: pointing     93.2%  C3: pointing     98.7%
+  falling               C1: falling      98.7%  C2: falling      99.3%  C3: falling      96.1%
